@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Цифрлық трансформация және IT технологияларды қолдау бөлімі — Қорқыт Ата университеті</title>
+  <meta
+    name="description"
+    content="Қорқыт Ата атындағы Қызылорда университетінің Цифрлық трансформация және IT технологияларды қолдау бөлімі — цифрлық инфрақұрылым, ЖИ шешімдері және IT қолдау."
+  />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Цифрлық трансформация және IT технологияларды қолдау бөлімі — Қорқыт Ата университеті" />
+  <meta
+    property="og:description"
+    content="Университеттің цифрлық экожүйесін дамыту, заманауи IT шешімдерді енгізу және білім беру мен басқару процестерін технологиялық тұрғыда қолдау."
+  />
+  <meta property="og:image" content="assets/korkyt-logo.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+  <!-- Preload Key Brand & Hero Assets -->
+  <link rel="preload" as="image" href="assets/korkyt-logo.png" />
+  <link rel="preload" as="image" href="photos/Bakytzhan-1.jpg" />
+
+  <!-- Google Fonts: Roboto Slab & JetBrains Mono (Non-blocking load) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Roboto+Slab:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Roboto+Slab:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- =========================================================================
+       PRELOADER OVERLAY
+       Brief architectural load reveal before main content fades in
+  ========================================================================== -->
+  <div id="page-preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <img src="assets/korkyt-logo.png" alt="" class="preloader-logo" width="64" height="62" />
+      <div class="preloader-bar"><span class="preloader-bar-fill"></span></div>
+      <span class="preloader-code">KORKYT ATA · DIGITAL ECOSYSTEM</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PERSISTENT THREE.JS / WEBGL DIGITAL ECOSYSTEM CANVAS
+       Renders interactive 3D particles, network nodes & scroll transitions.
+       Includes CSS grid fallback when WebGL is unavailable.
+  ========================================================================== -->
+  <div class="ecosystem-backdrop" aria-hidden="true">
+    <div class="architectural-grid-bg"></div>
+    <canvas id="ecosystem-canvas"></canvas>
+  </div>
+
+  <!-- =========================================================================
+       STICKY NAVIGATION BAR
+       Transparent at top -> Frosted glass on scroll
+  ========================================================================== -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <!-- University Logo & Department Name (Left) -->
+      <a href="#home" class="brand-lockup" data-nav-link="#home">
+        <img
+          src="assets/korkyt-logo.png"
+          alt="Korkyt Ata University"
+          class="brand-logo"
+          width="42"
+          height="40"
+        />
+        <span class="brand-text">
+          <span class="brand-uni" data-i18n="brand.universityShort">Қорқыт Ата университеті</span>
+          <span class="brand-dept" data-i18n="brand.departmentShort">Цифрлық трансформация және IT қолдау</span>
+        </span>
+      </a>
+
+      <!-- Primary Anchor Navigation (Center) -->
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list" id="nav-list">
+          <li><a href="https://korkyt.edu.kz/page/131" class="nav-link is-active js-university-link" data-nav-link="#home" data-i18n="nav.home">Басты бет</a></li>
+          <li><a href="#about" class="nav-link" data-nav-link="#about" data-i18n="nav.about">Біз туралы</a></li>
+          <li><a href="#head" class="nav-link" data-nav-link="#head" data-i18n="nav.head">Бөлім басшысы</a></li>
+          <li><a href="#team" class="nav-link" data-nav-link="#team" data-i18n="nav.team">Қызметкерлер</a></li>
+          <li><a href="#services" class="nav-link" data-nav-link="#services" data-i18n="nav.services">Қызметтер</a></li>
+          <li><a href="#campus" class="nav-link" data-nav-link="#campus" data-i18n="nav.campus">Цифрлық кампус</a></li>
+          <li><a href="#contact" class="nav-link" data-nav-link="#contact" data-i18n="nav.contact">Байланыс</a></li>
+          <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+        </ul>
+      </nav>
+
+      <!-- Language Switcher & Mobile Menu Toggle (Right) -->
+      <div class="header-actions">
+        <div class="lang-switcher" role="group" data-i18n-aria="nav.langLabel" aria-label="Тілді таңдау">
+          <button type="button" class="lang-btn is-active" data-lang="kz" aria-pressed="true">KZ</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="mobile-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          data-i18n-aria="nav.menuOpen"
+          aria-label="Мәзірді ашу"
+        >
+          <span class="toggle-line"></span>
+          <span class="toggle-line"></span>
+          <span class="toggle-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <nav aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="https://korkyt.edu.kz/page/131" class="mobile-nav-link js-university-link" data-nav-link="#home" data-i18n="nav.home">Басты бет</a></li>
+          <li><a href="#about" class="mobile-nav-link" data-nav-link="#about" data-i18n="nav.about">Біз туралы</a></li>
+          <li><a href="#head" class="mobile-nav-link" data-nav-link="#head" data-i18n="nav.head">Бөлім басшысы</a></li>
+          <li><a href="#team" class="mobile-nav-link" data-nav-link="#team" data-i18n="nav.team">Қызметкерлер</a></li>
+          <li><a href="#services" class="mobile-nav-link" data-nav-link="#services" data-i18n="nav.services">Қызметтер</a></li>
+          <li><a href="#campus" class="mobile-nav-link" data-nav-link="#campus" data-i18n="nav.campus">Цифрлық кампус</a></li>
+          <li><a href="#contact" class="mobile-nav-link" data-nav-link="#contact" data-i18n="nav.contact">Байланыс</a></li>
+        </ul>
+      </nav>
+
+      <div class="mobile-drawer-footer">
+        <div class="lang-switcher lang-switcher-mobile" role="group" data-i18n-aria="nav.langLabel" aria-label="Тілді таңдау">
+          <button type="button" class="lang-btn is-active" data-lang="kz" aria-pressed="true">KZ</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- =========================================================================
+         SECTION 01: HERO / MAIN PAGE (#home)
+         Full-viewport asymmetric stage with Three.js Digital Ecosystem on right
+    ========================================================================== -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge reveal-up">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">QORKYT ATA UNIVERSITY · IT DEPARTMENT</span>
+          </div>
+
+          <h1 class="hero-title reveal-up" data-delay="80">
+            <span class="hero-title-line" data-i18n="hero.titleLine1">Болашақтың цифрлық</span>
+            <span class="hero-title-line hero-title-accent" data-i18n="hero.titleLine2">инфрақұрылымын</span>
+            <span class="hero-title-line" data-i18n="hero.titleLine3">бірге қалыптастырамыз.</span>
+          </h1>
+
+          <p class="hero-description reveal-up" data-delay="160" data-i18n="hero.description">
+            Университеттің цифрлық экожүйесін дамыту, заманауи IT шешімдерді енгізу және білім беру мен басқару процестерін технологиялық тұрғыда қолдау.
+          </p>
+
+          <div class="hero-actions reveal-up" data-delay="220">
+            <a href="#services" class="btn btn-primary magnetic-btn">
+              <span data-i18n="hero.ctaPrimary">Біздің қызметтер</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+
+            <a
+              href="https://help-desk.korkyt.kz/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold-outline magnetic-btn js-helpdesk-link"
+            >
+              <span data-i18n="hero.ctaHelpdesk">IT қолдау орталығы</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H8M17 7V16" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Focal Framing for Three.js LiDAR & Neural Matrix -->
+        <div class="hero-visual-stage" aria-hidden="true">
+          <div class="ecosystem-hud">
+            <span class="hud-corner hud-tl"></span>
+            <span class="hud-corner hud-tr"></span>
+            <span class="hud-corner hud-bl"></span>
+            <span class="hud-corner hud-br"></span>
+            <div class="hud-telemetry">
+              <span class="hud-ping"></span>
+              <span data-i18n="hero.ecosystemLabel">AI LIDAR · NEURAL MATRIX 01</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Animated Pillar Strip & Scroll Indicator -->
+      <div class="container hero-footer-bar">
+        <ul class="hero-pillars" aria-label="Core technological pillars">
+          <li class="pillar-chip"><span class="pillar-index">01</span><span data-i18n="hero.pillars.0">DIGITAL TRANSFORMATION</span></li>
+          <li class="pillar-chip"><span class="pillar-index">02</span><span data-i18n="hero.pillars.1">IT INFRASTRUCTURE</span></li>
+          <li class="pillar-chip"><span class="pillar-index">03</span><span data-i18n="hero.pillars.2">AI INTEGRATION</span></li>
+          <li class="pillar-chip"><span class="pillar-index">04</span><span data-i18n="hero.pillars.3">TECHNICAL SUPPORT</span></li>
+        </ul>
+
+        <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+          <span class="scroll-cue-text" data-i18n="hero.scrollLabel">Төмен жылжыту</span>
+          <span class="scroll-cue-track" aria-hidden="true">
+            <span class="scroll-cue-pulse"></span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Between-Section Animated Conduit Bridge -->
+    <div class="section-bridge" data-bridge="hero-about" aria-hidden="true">
+      <canvas class="bridge-canvas"></canvas>
+    </div>
+
+    <!-- =========================================================================
+         SECTION 02: ABOUT US (#about)
+         Editorial split layout + Regulation pillars + Interactive Org Hierarchy
+    ========================================================================== -->
+    <section id="about" class="about-section section-pad">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow" data-i18n="about.eyebrow">02 / БӨЛІМ ТУРАЛЫ</span>
+          <h2 class="section-title" data-i18n="about.title">Біз туралы</h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left Column: Editorial Narrative, Regulation Facts & Campus Team Photo -->
+          <div class="about-editorial">
+            <p class="about-lead reveal-up" data-i18n="about.lead">
+              Цифрлық трансформация және IT технологияларды қолдау бөлімі — Қорқыт Ата атындағы Қызылорда университетінің оқу, ғылыми және әкімшілік қызметін цифрландыруды, жаңа IT өнімдерді енгізуді және есептеу техникаларына сервистік қолдау көрсетуді қамтамасыз ететін құрылымдық бөлімше.
+            </p>
+
+            <div class="about-facts-block reveal-up" data-delay="100">
+              <h3 class="sub-eyebrow" data-i18n="about.factsTitle">Ережедегі негізгі қағидаттар</h3>
+              <div class="facts-grid">
+                <article class="fact-tile">
+                  <div class="fact-metric">
+                    <span class="fact-value" data-i18n="about.facts.0.value">6</span>
+                    <span class="fact-unit" data-i18n="about.facts.0.unit">бірлік</span>
+                  </div>
+                  <p class="fact-label" data-i18n="about.facts.0.label">Бекітілген штаттық құрам: 1 бөлім басшысы және 5 маман</p>
+                </article>
+
+                <article class="fact-tile">
+                  <div class="fact-metric">
+                    <span class="fact-value" data-i18n="about.facts.1.value">3</span>
+                    <span class="fact-unit" data-i18n="about.facts.1.unit">ай сайын</span>
+                  </div>
+                  <p class="fact-label" data-i18n="about.facts.1.label">Барлық оқу-зертханалық ғимараттар бойынша жоспарлы ротация</p>
+                </article>
+
+                <article class="fact-tile">
+                  <div class="fact-metric">
+                    <span class="fact-value" data-i18n="about.facts.2.value">AI & IT</span>
+                    <span class="fact-unit" data-i18n="about.facts.2.unit">үздіксіз</span>
+                  </div>
+                  <p class="fact-label" data-i18n="about.facts.2.label">Заманауи бағдарламалық құралдар мен ЖИ жүйелері бойынша біліктілік арттыру</p>
+                </article>
+              </div>
+            </div>
+
+            <!-- Department Podium Photo (gal2.jpg) -->
+            <figure class="about-photo-frame reveal-up" data-delay="160">
+              <div class="about-photo-wrap">
+                <img
+                  src="photos/gal2.jpg"
+                  alt="Бөлім ұжымы — Қорқыт Ата атындағы Қызылорда университеті"
+                  data-i18n-alt="about.photoCaption"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="about-photo-caption" data-i18n="about.photoCaption">
+                Бөлім ұжымы — Қорқыт Ата атындағы Қызылорда университеті
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Right Column: Interactive Organizational Hierarchy Diagram -->
+          <div class="about-hierarchy-panel reveal-up" data-delay="120">
+            <div class="hierarchy-card">
+              <div class="hierarchy-top">
+                <span class="sub-eyebrow" data-i18n="about.hierarchyEyebrow">Әкімшілік-функционалдық бағыныстылық сызбасы</span>
+                <p class="hierarchy-hint" data-i18n="about.hierarchyHint">Деңгейді басып, өкілеттік бағытын қараңыз</p>
+              </div>
+
+              <div class="org-tree" id="org-tree" role="list">
+                <button type="button" class="org-node is-selected" data-tier="0" role="listitem" aria-expanded="true">
+                  <span class="org-tier">01</span>
+                  <span class="org-body">
+                    <span class="org-title" data-i18n="about.hierarchy.0.title">Басқарма Төрағасы – Ректор</span>
+                    <span class="org-note" data-i18n="about.hierarchy.0.note">Бөлім басшысын бұйрықпен қызметке тағайындайды және стратегиялық басқаруды жүзеге асырады.</span>
+                  </span>
+                </button>
+
+                <div class="org-connector" aria-hidden="true">
+                  <span class="connector-line"></span>
+                  <span class="connector-pulse"></span>
+                </div>
+
+                <button type="button" class="org-node" data-tier="1" role="listitem" aria-expanded="false">
+                  <span class="org-tier">02</span>
+                  <span class="org-body">
+                    <span class="org-title" data-i18n="about.hierarchy.1.title">Басқарма мүшесі – стратегиялық даму және IT жөніндегі проректор</span>
+                    <span class="org-note" data-i18n="about.hierarchy.1.note">Бөлімнің жобалары мен қызметінің стратегиялық бағыттарын айқындайды.</span>
+                  </span>
+                </button>
+
+                <div class="org-connector" aria-hidden="true">
+                  <span class="connector-line"></span>
+                  <span class="connector-pulse"></span>
+                </div>
+
+                <button type="button" class="org-node" data-tier="2" role="listitem" aria-expanded="false">
+                  <span class="org-tier">03</span>
+                  <span class="org-body">
+                    <span class="org-title" data-i18n="about.hierarchy.2.title">Бас цифрлық офицер – киберқауіпсіздік офицері</span>
+                    <span class="org-note" data-i18n="about.hierarchy.2.note">Бөлім қызметіне тікелей жетекшілік етеді және цифрлық қауіпсіздік стандарттарын үйлестіреді.</span>
+                  </span>
+                </button>
+
+                <div class="org-connector" aria-hidden="true">
+                  <span class="connector-line"></span>
+                  <span class="connector-pulse"></span>
+                </div>
+
+                <button type="button" class="org-node org-node-department" data-tier="3" role="listitem" aria-expanded="false">
+                  <span class="org-tier">04</span>
+                  <span class="org-body">
+                    <span class="org-title" data-i18n="about.hierarchy.3.title">Цифрлық трансформация және IT технологияларды қолдау бөлімі</span>
+                    <span class="org-note" data-i18n="about.hierarchy.3.note">Цифрлық жобаларды енгізу, ЖИ интеграциясы, Helpdesk және IT инфрақұрылымды сүйемелдеу.</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Between-Section Animated Conduit Bridge -->
+    <div class="section-bridge" data-bridge="about-head" aria-hidden="true">
+      <canvas class="bridge-canvas"></canvas>
+    </div>
+
+    <!-- =========================================================================
+         SECTION 03: DEPARTMENT HEAD (#head)
+         Distinct architectural spotlight populated dynamically from config.js
+    ========================================================================== -->
+    <section id="head" class="head-section section-pad">
+      <!-- Subtle Decorative Animated SVG Network Lines -->
+      <svg class="head-network-bg" viewBox="0 0 1200 500" fill="none" aria-hidden="true">
+        <path class="net-path" d="M0 380 C 220 280, 420 420, 680 230 S 1020 120, 1200 210" />
+        <path class="net-path net-path-gold" d="M0 160 C 260 210, 480 80, 760 190 S 1060 320, 1200 110" />
+        <circle class="net-node" cx="240" cy="316" r="4" />
+        <circle class="net-node net-node-gold" cx="680" cy="230" r="5" />
+        <circle class="net-node" cx="760" cy="190" r="4" />
+        <circle class="net-node net-node-gold" cx="1010" cy="176" r="4" />
+      </svg>
+
+      <div class="container">
+        <div class="head-spotlight" id="head-spotlight">
+          <!-- Populated cleanly from teamMembers.find(m => m.isHead) in js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Between-Section Animated Conduit Bridge -->
+    <div class="section-bridge" data-bridge="head-team" aria-hidden="true">
+      <canvas class="bridge-canvas"></canvas>
+    </div>
+
+    <!-- =========================================================================
+         SECTION 04: OUR TEAM (#team)
+         All 6 staff members with dual-portrait hover crossfade & mobile tap toggle
+    ========================================================================== -->
+    <section id="team" class="team-section section-pad">
+      <div class="container">
+        <div class="section-header-split reveal-up">
+          <div>
+            <span class="section-eyebrow" data-i18n="team.eyebrow">04 / БІЗДІҢ КОМАНДА</span>
+            <h2 class="section-title" data-i18n="team.title">Қызметкерлер</h2>
+          </div>
+          <div class="section-header-meta">
+            <p class="section-subtitle" data-i18n="team.subtitle">
+              Университеттің цифрлық тұрақтылығы мен технологиялық дамуын қамтамасыз ететін 6 білікті маман.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dynamic 6-member grid populated from js/config.js -->
+        <div class="team-grid" id="team-grid"></div>
+
+        <!-- Editorial Department Photo Strip (gal1, gal2, gal3) -->
+        <div class="team-gallery-block reveal-up">
+          <div class="gallery-header">
+            <span class="sub-eyebrow" data-i18n="team.galleryTitle">Жұмыс сәттерінен</span>
+          </div>
+          <div class="gallery-triptych" id="gallery-triptych"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Between-Section Animated Conduit Bridge -->
+    <div class="section-bridge" data-bridge="team-services" aria-hidden="true">
+      <canvas class="bridge-canvas"></canvas>
+    </div>
+
+    <!-- =========================================================================
+         SECTION 05: OUR SERVICES (#services)
+         Asymmetric 7-service Bento Architecture grounded in official regulation
+    ========================================================================== -->
+    <section id="services" class="services-section section-pad">
+      <div class="container">
+        <div class="section-header-split reveal-up">
+          <div>
+            <span class="section-eyebrow" data-i18n="services.eyebrow">05 / БІЗДІҢ ҚЫЗМЕТТЕР</span>
+            <h2 class="section-title" data-i18n="services.title">Қызметтер</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="services.subtitle">
+            Бөлім туралы ресми ереже негізінде айқындалған 7 негізгі технологиялық бағыт.
+          </p>
+        </div>
+
+        <div class="services-bento">
+          <!-- SERVICE 01: Digital Transformation (Wide Feature) -->
+          <article class="service-tile service-span-7 service-light reveal-up">
+            <div class="service-top">
+              <span class="service-index">01</span>
+              <span class="service-tag" data-i18n="services.items.0.tag">TRANSFORMATION</span>
+            </div>
+            <div class="service-body-split">
+              <div class="service-copy">
+                <h3 class="service-title" data-i18n="services.items.0.title">Цифрлық трансформация</h3>
+                <p class="service-desc" data-i18n="services.items.0.description">
+                  Университеттің цифрлық трансформация жобаларын және стратегиялық IT бастамаларын оқу мен әкімшілік процестерге енгізу.
+                </p>
+              </div>
+              <div class="service-visual" aria-hidden="true">
+                <svg class="viz-ecosystem" viewBox="0 0 180 140" fill="none">
+                  <circle class="orbit-ring" cx="90" cy="70" r="52" />
+                  <circle class="orbit-ring orbit-ring-dashed" cx="90" cy="70" r="34" />
+                  <circle class="orbit-core" cx="90" cy="70" r="10" />
+                  <circle class="orbit-sat sat-1" cx="142" cy="70" r="5" />
+                  <circle class="orbit-sat sat-2" cx="58" cy="36" r="4" />
+                  <circle class="orbit-sat sat-3" cx="62" cy="108" r="4.5" />
+                  <line x1="90" y1="70" x2="142" y2="70" class="orbit-link" />
+                  <line x1="90" y1="70" x2="58" y2="36" class="orbit-link" />
+                  <line x1="90" y1="70" x2="62" y2="108" class="orbit-link" />
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- SERVICE 02: Artificial Intelligence & AI Solutions (Dark Navy Contrast Tile) -->
+          <article class="service-tile service-span-5 service-navy reveal-up" data-delay="80">
+            <div class="service-top">
+              <span class="service-index service-index-gold">02</span>
+              <span class="service-tag service-tag-gold" data-i18n="services.items.1.tag">ARTIFICIAL INTELLIGENCE</span>
+            </div>
+            <div class="service-visual service-visual-wide" aria-hidden="true">
+              <svg class="viz-neural" viewBox="0 0 260 100" fill="none">
+                <g class="nn-links">
+                  <line x1="30" y1="22" x2="100" y2="20" /><line x1="30" y1="22" x2="100" y2="50" />
+                  <line x1="30" y1="50" x2="100" y2="20" /><line x1="30" y1="50" x2="100" y2="50" /><line x1="30" y1="50" x2="100" y2="80" />
+                  <line x1="30" y1="78" x2="100" y2="50" /><line x1="30" y1="78" x2="100" y2="80" />
+                  <line x1="100" y1="20" x2="170" y2="34" /><line x1="100" y1="20" x2="170" y2="66" />
+                  <line x1="100" y1="50" x2="170" y2="34" /><line x1="100" y1="50" x2="170" y2="66" />
+                  <line x1="100" y1="80" x2="170" y2="34" /><line x1="100" y1="80" x2="170" y2="66" />
+                  <line x1="170" y1="34" x2="230" y2="50" /><line x1="170" y1="66" x2="230" y2="50" />
+                </g>
+                <g class="nn-nodes">
+                  <circle cx="30" cy="22" r="4" /><circle cx="30" cy="50" r="4" /><circle cx="30" cy="78" r="4" />
+                  <circle cx="100" cy="20" r="4.5" /><circle cx="100" cy="50" r="5" class="nn-gold" /><circle cx="100" cy="80" r="4.5" />
+                  <circle cx="170" cy="34" r="4.5" class="nn-gold" /><circle cx="170" cy="66" r="4.5" />
+                  <circle cx="230" cy="50" r="6" class="nn-gold" />
+                </g>
+              </svg>
+            </div>
+            <h3 class="service-title" data-i18n="services.items.1.title">Жасанды интеллект және AI шешімдері</h3>
+            <p class="service-desc" data-i18n="services.items.1.description">
+              Жасанды интеллект жүйелерін, AI агенттерді және зияткерлік көмекшілерді жұмыс және оқу станцияларына бейімдеу, интеграциялау және сүйемелдеу.
+            </p>
+          </article>
+
+          <!-- SERVICE 03: IT Service Support (Helpdesk Interactive Tile) -->
+          <article class="service-tile service-span-6 service-tint reveal-up" data-delay="60">
+            <div class="service-top">
+              <span class="service-index">03</span>
+              <span class="service-tag" data-i18n="services.items.2.tag">SERVICE DESK</span>
+            </div>
+            <h3 class="service-title" data-i18n="services.items.2.title">IT сервистік қолдау</h3>
+            <p class="service-desc" data-i18n="services.items.2.description">
+              Университет қызметкерлері мен оқытушыларының техникалық өтінімдерін қабылдау, саралау және орындалуын бақылау.
+            </p>
+            <div class="helpdesk-mini-ui" aria-hidden="true">
+              <div class="hd-bar">
+                <span class="hd-dot"></span>
+                <span class="hd-label" data-i18n="services.ticketPreview.header">HELPDESK WORKFLOW</span>
+              </div>
+              <div class="hd-steps">
+                <span class="hd-step"><span class="hd-step-num">1</span><span data-i18n="services.ticketPreview.step1">Өтінім тіркеу</span></span>
+                <span class="hd-arrow">→</span>
+                <span class="hd-step"><span class="hd-step-num">2</span><span data-i18n="services.ticketPreview.step2">Саралау және тағайындау</span></span>
+                <span class="hd-arrow">→</span>
+                <span class="hd-step is-done"><span class="hd-step-num">3</span><span data-i18n="services.ticketPreview.step3">Орындалуын бақылау</span></span>
+              </div>
+            </div>
+            <div class="service-cta-wrap">
+              <a
+                href="https://help-desk.korkyt.kz/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm js-helpdesk-link"
+              >
+                <span data-i18n="services.helpdeskCta">IT қолдау орталығына өту</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H8M17 7V16" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- SERVICE 04: Computer Infrastructure Support -->
+          <article class="service-tile service-span-6 service-light reveal-up" data-delay="120">
+            <div class="service-top">
+              <span class="service-index">04</span>
+              <span class="service-tag" data-i18n="services.items.3.tag">WORKSTATIONS</span>
+            </div>
+            <div class="service-body-split">
+              <div class="service-copy">
+                <h3 class="service-title" data-i18n="services.items.3.title">Компьютерлік техниканы сүйемелдеу</h3>
+                <p class="service-desc" data-i18n="services.items.3.description">
+                  Компьютерлерге, жұмыс станцияларына, мультимедиалық және перифериялық құрылғыларға техникалық қызмет көрсету, бағдарламалық қамтамасыз етуді орнату және баптау.
+                </p>
+              </div>
+              <div class="service-visual" aria-hidden="true">
+                <svg class="viz-hardware" viewBox="0 0 150 120" fill="none">
+                  <rect x="22" y="18" width="106" height="66" rx="6" class="hw-frame" />
+                  <rect x="30" y="26" width="90" height="50" rx="2" class="hw-screen" />
+                  <line x1="42" y1="42" x2="88" y2="42" class="hw-line" />
+                  <line x1="42" y1="52" x2="108" y2="52" class="hw-line hw-line-gold" />
+                  <line x1="42" y1="62" x2="74" y2="62" class="hw-line" />
+                  <path d="M62 84L56 100H94L88 84" class="hw-stand" />
+                  <line x1="46" y1="100" x2="104" y2="100" class="hw-stand" />
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- SERVICE 05: Digital Infrastructure -->
+          <article class="service-tile service-span-4 service-light reveal-up">
+            <div class="service-top">
+              <span class="service-index">05</span>
+              <span class="service-tag" data-i18n="services.items.4.tag">INFRASTRUCTURE</span>
+            </div>
+            <div class="service-visual-inline" aria-hidden="true">
+              <svg class="viz-domain" viewBox="0 0 140 72" fill="none">
+                <rect x="10" y="24" width="26" height="24" rx="4" class="dom-box" />
+                <rect x="57" y="10" width="26" height="24" rx="4" class="dom-box dom-box-gold" />
+                <rect x="57" y="42" width="26" height="24" rx="4" class="dom-box" />
+                <rect x="104" y="24" width="26" height="24" rx="4" class="dom-box" />
+                <path d="M36 36H48M48 22V54M48 22H57M48 54H57M83 22H95M83 54H95M95 22V54M95 36H104" class="dom-wire" />
+              </svg>
+            </div>
+            <h3 class="service-title" data-i18n="services.items.4.title">Цифрлық инфрақұрылым</h3>
+            <p class="service-desc" data-i18n="services.items.4.description">
+              Университеттің компьютерлік паркін мониторингтеу, жабдықтарды жаңғырту және домендік ортада жұмыс істеуін қамтамасыз ету.
+            </p>
+          </article>
+
+          <!-- SERVICE 06: Video Surveillance & Access Control -->
+          <article class="service-tile service-span-4 service-light reveal-up" data-delay="70">
+            <div class="service-top">
+              <span class="service-index">06</span>
+              <span class="service-tag" data-i18n="services.items.5.tag">SECURITY SYSTEMS</span>
+            </div>
+            <div class="service-visual-inline" aria-hidden="true">
+              <svg class="viz-security" viewBox="0 0 140 72" fill="none">
+                <circle cx="70" cy="36" r="26" class="sec-ring" />
+                <circle cx="70" cy="36" r="15" class="sec-ring sec-ring-gold" />
+                <circle cx="70" cy="36" r="5" class="sec-core" />
+                <line x1="70" y1="4" x2="70" y2="16" class="sec-tick" />
+                <line x1="70" y1="56" x2="70" y2="68" class="sec-tick" />
+                <line x1="38" y1="36" x2="50" y2="36" class="sec-tick" />
+                <line x1="90" y1="36" x2="102" y2="36" class="sec-tick" />
+              </svg>
+            </div>
+            <h3 class="service-title" data-i18n="services.items.5.title">Бейнебақылау және өткізу жүйелері</h3>
+            <p class="service-desc" data-i18n="services.items.5.description">
+              Оқу ғимараттары мен жатақханалардағы бейнебақылау жүйелері мен өткізу құрылғыларына техникалық қолдау көрсету.
+            </p>
+          </article>
+
+          <!-- SERVICE 07: Online & Hybrid Event Support -->
+          <article class="service-tile service-span-4 service-light reveal-up" data-delay="140">
+            <div class="service-top">
+              <span class="service-index">07</span>
+              <span class="service-tag" data-i18n="services.items.6.tag">EVENTS & AV</span>
+            </div>
+            <div class="service-visual-inline" aria-hidden="true">
+              <svg class="viz-av" viewBox="0 0 140 72" fill="none">
+                <rect x="24" y="28" width="6" height="16" rx="3" class="av-bar b1" />
+                <rect x="38" y="18" width="6" height="36" rx="3" class="av-bar b2" />
+                <rect x="52" y="10" width="6" height="52" rx="3" class="av-bar av-gold b3" />
+                <rect x="66" y="22" width="6" height="28" rx="3" class="av-bar b4" />
+                <rect x="80" y="14" width="6" height="44" rx="3" class="av-bar av-gold b5" />
+                <rect x="94" y="24" width="6" height="24" rx="3" class="av-bar b6" />
+                <rect x="108" y="30" width="6" height="12" rx="3" class="av-bar b7" />
+              </svg>
+            </div>
+            <h3 class="service-title" data-i18n="services.items.6.title">Онлайн және гибридті іс-шараларды техникалық сүйемелдеу</h3>
+            <p class="service-desc" data-i18n="services.items.6.description">
+              Zoom, Microsoft Teams, Google Meet және басқа платформалар арқылы өтетін ресми іс-шаралардың техникалық дайындығын қамтамасыз ету.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Between-Section Animated Conduit Bridge -->
+    <div class="section-bridge" data-bridge="services-campus" aria-hidden="true">
+      <canvas class="bridge-canvas"></canvas>
+    </div>
+
+    <!-- =========================================================================
+         SECTION 06: KORKYT ATA DIGITAL CAMPUS (#campus)
+         Three.js 3D Campus (23 Buildings), Digital Network, LOD & 2GIS Sync
+    ========================================================================== -->
+    <section id="campus" class="campus-section section-pad">
+      <div class="container">
+        <div class="section-header-split reveal-up">
+          <div>
+            <span class="section-eyebrow" data-i18n="campus.eyebrow">06 / KORKYT ATA DIGITAL CAMPUS</span>
+            <h2 class="section-title" data-i18n="campus.title">Интерактивті 3D цифрлық кампус</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="campus.subtitle">
+            Қорқыт Ата атындағы Қызылорда университетінің 23 ғимараты мен инфрақұрылымдық нысаны, Three.js 3D модельдері және 2GIS гео-байланысы.
+          </p>
+        </div>
+
+        <!-- Campus Control Toolbar -->
+        <div class="campus-toolbar reveal-up">
+          <div class="campus-control-group" role="group" aria-label="View mode">
+            <button type="button" class="campus-view-btn is-active" data-view="3d" aria-pressed="true" data-i18n="campus.view3d">3D Кампус (Three.js)</button>
+            <button type="button" class="campus-view-btn" data-view="map" aria-pressed="false" data-i18n="campus.viewMap">2GIS / Гео-карта</button>
+          </div>
+
+          <div class="campus-toolbar-right">
+            <div class="campus-control-group" role="group" aria-label="Performance mode">
+              <button type="button" class="campus-perf-btn" data-perf="HIGH" aria-pressed="false">HIGH</button>
+              <button type="button" class="campus-perf-btn is-active" data-perf="BALANCED" aria-pressed="true">BALANCED</button>
+              <button type="button" class="campus-perf-btn" data-perf="PERFORMANCE" aria-pressed="false">PERFORMANCE</button>
+            </div>
+            <span class="campus-telemetry" id="campus-telemetry">BALANCED · -- FPS · LOD 0/23</span>
+          </div>
+        </div>
+
+        <!-- Integrated 2-Column Campus Workspace -->
+        <div class="campus-workspace reveal-up" data-delay="80">
+          <!-- Left Sidebar: Search, Category Filters & All 23 Objects -->
+          <aside class="campus-sidebar">
+            <div class="campus-search-row">
+              <input
+                type="search"
+                id="campus-search"
+                class="campus-search-input"
+                placeholder="Ғимарат атауы, нөмірі немесе мекенжайы..."
+                data-i18n-placeholder="campus.searchPlaceholder"
+                aria-label="Search campus buildings"
+              />
+              <span class="campus-count-badge" id="campus-count-badge">23 / 23</span>
+            </div>
+
+            <div class="campus-filters" role="group" aria-label="Building categories">
+              <button type="button" class="campus-filter-btn is-active" data-category="all" aria-pressed="true" data-i18n="campus.categories.all">Барлығы</button>
+              <button type="button" class="campus-filter-btn" data-category="admin" aria-pressed="false" data-i18n="campus.categories.admin">Әкімшілік</button>
+              <button type="button" class="campus-filter-btn" data-category="academic" aria-pressed="false" data-i18n="campus.categories.academic">Оқу</button>
+              <button type="button" class="campus-filter-btn" data-category="dormitory" aria-pressed="false" data-i18n="campus.categories.dormitory">Жатақхана</button>
+              <button type="button" class="campus-filter-btn" data-category="science" aria-pressed="false" data-i18n="campus.categories.science">Ғылым</button>
+              <button type="button" class="campus-filter-btn" data-category="sport" aria-pressed="false" data-i18n="campus.categories.sport">Спорт</button>
+              <button type="button" class="campus-filter-btn" data-category="campus" aria-pressed="false" data-i18n="campus.categories.campus">Инфрақұрылым</button>
+            </div>
+
+            <div class="campus-building-list" id="campus-building-list" role="list"></div>
+          </aside>
+
+          <!-- Right Stage: Interactive Three.js / 2GIS Viewport + Unified Building Card -->
+          <div class="campus-stage-col">
+            <div class="campus-viewport-wrap">
+              <div id="campus-webgl-container" class="campus-viewport"></div>
+              <div id="campus-map-container" class="campus-viewport" hidden></div>
+
+              <div class="campus-cam-controls">
+                <button type="button" id="campus-zoom-in" class="campus-cam-btn" aria-label="Zoom in" title="Zoom in">+</button>
+                <button type="button" id="campus-zoom-out" class="campus-cam-btn" aria-label="Zoom out" title="Zoom out">−</button>
+                <button type="button" id="campus-reset-cam" class="campus-cam-btn campus-cam-reset" aria-label="Reset campus camera" title="Reset view">↺</button>
+              </div>
+
+              <div class="campus-zoom-hint" id="campus-zoom-hint" data-i18n="campus.zoomHint">
+                Масштаб: + / − батырмалары немесе Ctrl + Скролл
+              </div>
+            </div>
+
+            <!-- Unified Selected Building Card -->
+            <article class="campus-detail-card" id="campus-detail-card" aria-live="polite"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 07: CONTACT (#contact)
+         Dark Navy architectural finale with Helpdesk CTA & dynamic official URL
+    ========================================================================== -->
+    <section id="contact" class="contact-section">
+      <div class="container contact-inner">
+        <div class="contact-main reveal-up">
+          <span class="section-eyebrow section-eyebrow-gold" data-i18n="contact.eyebrow">06 / БАЙЛАНЫС</span>
+          <h2 class="contact-title" data-i18n="contact.title">Техникалық қолдау және байланыс</h2>
+          <p class="contact-subtitle" data-i18n="contact.subtitle">
+            Өтінім беру және ресми цифрлық ресурстарға өту үшін университеттің бірыңғай платформаларын пайдаланыңыз.
+          </p>
+
+          <div class="contact-cta-row">
+            <a
+              href="https://help-desk.korkyt.kz/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold magnetic-btn js-helpdesk-link"
+            >
+              <span data-i18n="contact.ctaHelpdesk">Техникалық қолдау алу</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H8M17 7V16" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <aside class="contact-panel reveal-up" data-delay="100">
+          <div class="contact-identity">
+            <img src="assets/korkyt-logo.png" alt="Korkyt Ata University" class="contact-logo" width="48" height="46" />
+            <div>
+              <div class="contact-uni-name" data-i18n="brand.universityFull">Қорқыт Ата атындағы Қызылорда университеті</div>
+              <div class="contact-dept-name" data-i18n="brand.departmentFull">Цифрлық трансформация және IT технологияларды қолдау бөлімі</div>
+            </div>
+          </div>
+
+          <dl class="contact-links-list" id="contact-links-list">
+            <div class="contact-link-item">
+              <dt data-i18n="contact.platformLabel">Бірыңғай өтінімдер жүйесі (Helpdesk)</dt>
+              <dd>
+                <a href="https://help-desk.korkyt.kz/" target="_blank" rel="noopener noreferrer" class="js-helpdesk-link">
+                  help-desk.korkyt.kz
+                </a>
+              </dd>
+            </div>
+            <!-- Optional verified email / phone / address rendered dynamically from config.js if populated -->
+          </dl>
+
+          <p class="contact-note" data-i18n="contact.note">
+            Техникалық өтінімдер тек ресми Helpdesk жүйесі арқылы қабылданады және бақыланады.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+  ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-i18n="footer.rights">
+        Қорқыт Ата атындағы Қызылорда университеті · Цифрлық трансформация және IT технологияларды қолдау бөлімі
+      </p>
+      <a href="#home" class="back-to-top" data-nav-link="#home">
+        <span data-i18n="footer.backToTop">Жоғарыға оралу</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       GALLERY LIGHTBOX MODAL (Accessible Preview for gal1/gal2/gal3)
+  ========================================================================== -->
+  <div id="gallery-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image preview">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <img id="lightbox-img" alt="" class="lightbox-img" />
+  </div>
+
+  <!-- =========================================================================
+       SCRIPTS
+       Classic defer scripts ensure opening index.html directly works in browsers
+       even without a local server. Three.js loads asynchronously inside
+       three-scene.js so external CDNs never block initial page paint.
+  ========================================================================== -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/translations.js"></script>
+  <script defer src="js/three-scene.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/interactions.js"></script>
+  <script defer src="js/main.js"></script>
+  <!-- Digital Campus Dataset, Classic Three.js 3D Engine (works on file:// & http://) & Offline Fallback -->
+  <script defer src="js/campus/buildings-data.js"></script>
+  <script defer src="js/campus/campus-buildings.js"></script>
+  <script defer src="js/campus/campus-network.js"></script>
+  <script defer src="js/campus/campus-2gis.js"></script>
+  <script defer src="js/campus/campus-app.js"></script>
+  <script defer src="js/campus/campus-fallback.js"></script>
+</body>
+</html>
