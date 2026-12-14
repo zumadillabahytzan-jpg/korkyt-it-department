@@ -121,12 +121,12 @@
 
     container.innerHTML = `
       <div class="head-portrait-col reveal-up">
-        <div class="head-portrait-frame" data-photo-container>
+        <div class="head-portrait-frame${hasBothImages ? " has-dual-photo" : ""}" data-photo-container>
           ${head.imageFront
-            ? `<img src="${head.imageFront}" alt="${head.name} — ${roleText}" class="portrait-img portrait-front" />`
+            ? `<img src="${head.imageFront}" alt="${head.name} — ${roleText}" class="portrait-img portrait-front" decoding="async" />`
             : `<div class="team-photo-placeholder">${head.name.slice(0, 2)}</div>`}
           ${head.imageBack
-            ? `<img src="${head.imageBack}" alt="${head.name} — ${roleText}" class="portrait-img portrait-back" decoding="async" />
+            ? `<img src="${head.imageBack}" alt="${head.name} — ${roleText}" class="portrait-img portrait-back" loading="lazy" decoding="async" />
                <span class="scan-beam" aria-hidden="true"></span>`
             : ""}
           ${hasBothImages
@@ -175,14 +175,14 @@
         const delay = (index % 3) * 80;
 
         return `
-          <article class="team-card reveal-up" data-delay="${delay}" data-photo-container>
+          <article class="team-card reveal-up${hasBoth ? " has-dual-photo" : ""}" data-delay="${delay}" data-photo-container>
             <div class="team-photo-stage">
               ${member.imageFront
-                ? `<img src="${member.imageFront}" alt="${member.name} — ${roleText}" class="team-photo team-photo-front" />`
+                ? `<img src="${member.imageFront}" alt="${member.name} — ${roleText}" class="team-photo team-photo-front" loading="lazy" decoding="async" width="900" height="1350" />`
                 : `<div class="team-photo-placeholder">${member.name.slice(0, 2)}</div>`}
 
               ${member.imageBack
-                ? `<img src="${member.imageBack}" alt="${member.name} — ${roleText}" class="team-photo team-photo-back" decoding="async" />
+                ? `<img src="${member.imageBack}" alt="${member.name} — ${roleText}" class="team-photo team-photo-back" loading="lazy" decoding="async" width="900" height="1350" />
                    <span class="scan-beam" aria-hidden="true"></span>`
                 : ""}
 
@@ -220,7 +220,7 @@
         const alt = getText(photo.altKey, lang);
         return `
           <button type="button" class="gallery-item js-gallery-trigger" aria-label="${alt}">
-            <img src="${photo.src}" alt="${alt}" />
+            <img src="${photo.src}" alt="${alt}" loading="lazy" decoding="async" />
           </button>
         `;
       })

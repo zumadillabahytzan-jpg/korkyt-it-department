@@ -59,19 +59,23 @@
     let stopped = false;
     let t = 0;
     let binaries = [];
+    let lastDrawMs = 0;
+    let cachedMaxScroll = 1;
 
     function resize() {
       if (stopped) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const mobile = isMobileViewport();
+      const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.0 : 1.5);
       width = window.innerWidth;
       height = window.innerHeight;
+      cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - height);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = isMobileViewport() ? 14 : 28;
+      const count = mobile ? 14 : 28;
       binaries = Array.from({ length: count }, (_, i) => ({
-        x: (isMobileViewport() ? 0.1 : 0.48) * width + Math.random() * (isMobileViewport() ? 0.8 : 0.48) * width,
+        x: (mobile ? 0.1 : 0.48) * width + Math.random() * (mobile ? 0.8 : 0.48) * width,
         y: Math.random() * height,
         vy: -(0.22 + Math.random() * 0.35),
         digit: i % 2 === 0 ? "0" : "1",
@@ -80,14 +84,24 @@
       }));
     }
 
-    function draw() {
+    function draw(now) {
       if (stopped) return;
+      if (!prefersReducedMotion && !document.hidden) {
+        rafId = requestAnimationFrame(draw);
+      }
+
+      if (window.__CAMPUS_IS_VISIBLE__) return;
+
+      const mobile = isMobileViewport();
+      const budget = mobile ? 32 : 16;
+      if (now && lastDrawMs && now - lastDrawMs < budget) return;
+      lastDrawMs = now || performance.now();
+
       ctx.clearRect(0, 0, width, height);
       if (!prefersReducedMotion) t += 0.018;
 
-      const scrollRatio = window.scrollY / Math.max(1, document.documentElement.scrollHeight - height);
+      const scrollRatio = window.scrollY / cachedMaxScroll;
       const isDark = scrollRatio > 0.78;
-      const mobile = isMobileViewport();
 
       const cx = mobile ? width * 0.5 : width * 0.73;
       const cy = mobile ? height * 0.38 : height * 0.52;
@@ -158,10 +172,6 @@
           : (isDark ? `rgba(122, 164, 232, ${Math.min(0.75, b.alpha * 1.8)})` : `rgba(17, 48, 96, ${Math.min(0.55, b.alpha * 1.6)})`);
         ctx.fillText(b.digit, b.x, b.y);
       });
-
-      if (!prefersReducedMotion && !document.hidden) {
-        rafId = requestAnimationFrame(draw);
-      }
     }
 
     const onVis = () => {
@@ -171,21 +181,33 @@
       }
     };
 
+    const onResize = () => {
+      resize();
+      if (prefersReducedMotion) draw();
+    };
+
+    const onRefreshHeight = () => {
+      requestAnimationFrame(() => {
+        cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      });
+    };
+
     resize();
     draw();
     if (prefersReducedMotion) {
       requestAnimationFrame(draw);
     }
-    window.addEventListener("resize", () => {
-      resize();
-      if (prefersReducedMotion) draw();
-    });
+    window.addEventListener("resize", onResize);
+    window.addEventListener("load", onRefreshHeight);
+    window.addEventListener("korkyt:langchange", onRefreshHeight);
     document.addEventListener("visibilitychange", onVis);
 
     return () => {
       stopped = true;
       cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("load", onRefreshHeight);
+      window.removeEventListener("korkyt:langchange", onRefreshHeight);
       document.removeEventListener("visibilitychange", onVis);
     };
   }
@@ -251,7 +273,7 @@
     const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 100);
     camera.position.set(0, 0.4, 8.6);
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.35 : 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.0 : 1.75));
     renderer.setSize(window.innerWidth, window.innerHeight);
 
     const glowTexture = createGlowTexture();
@@ -410,6 +432,8 @@
     let smoothScroll = 0;
     let rafId = null;
     let isPaused = false;
+    let lastFrameMs = 0;
+    let cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const clock = new THREE.Clock();
 
     window.addEventListener("pointermove", (e) => {
@@ -422,10 +446,17 @@
       const w = window.innerWidth;
       const h = window.innerHeight;
       const isMob = w < 768;
+      cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMob ? 1.35 : 1.75));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMob ? 1.0 : 1.75));
       renderer.setSize(w, h);
+    });
+
+    window.addEventListener("korkyt:langchange", () => {
+      requestAnimationFrame(() => {
+        cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      });
     });
 
     document.addEventListener("visibilitychange", () => {
@@ -438,18 +469,32 @@
       }
     });
 
-    function animate() {
+    function animate(now) {
       if (isPaused) return;
 
+      if (!prefersReducedMotion) {
+        rafId = requestAnimationFrame(animate);
+      }
+
+      // Skip background ecosystem rendering while 3D Campus viewport is active on screen
+      if (window.__CAMPUS_IS_VISIBLE__) {
+        return;
+      }
+
+      const isMob = isMobileViewport();
+      const frameBudget = isMob ? 32 : 16; // ~30fps on mobile, ~60fps on desktop
+      if (now && lastFrameMs && now - lastFrameMs < frameBudget) {
+        return;
+      }
+      lastFrameMs = now || performance.now();
+
       const elapsed = clock.getElapsedTime();
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const scrollNorm = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      const scrollNorm = Math.min(1, Math.max(0, window.scrollY / cachedMaxScroll));
       smoothScroll += (scrollNorm - smoothScroll) * 0.08;
 
       mouseX += (targetMouseX - mouseX) * 0.05;
       mouseY += (targetMouseY - mouseY) * 0.05;
 
-      const isMob = isMobileViewport();
       const isContactBand = smoothScroll > 0.78;
       const heroFade = Math.max(0.24, 1 - smoothScroll * 1.45);
 
@@ -518,10 +563,6 @@
       camera.lookAt(0, 0, 0);
 
       renderer.render(scene, camera);
-
-      if (!prefersReducedMotion) {
-        rafId = requestAnimationFrame(animate);
-      }
     }
 
     if (prefersReducedMotion) {
@@ -545,77 +586,127 @@
   }
 
   // =========================================================================
-  // BETWEEN-SECTION CONDUIT BRIDGES
+  // BETWEEN-SECTION CONDUIT BRIDGES (IntersectionObserver-gated)
   // =========================================================================
   function initSectionBridges() {
     const bridges = document.querySelectorAll(".bridge-canvas");
     if (!bridges.length) return;
 
-    bridges.forEach((canvas, idx) => {
+    const states = Array.from(bridges).map((canvas, idx) => {
       const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      let width = 0;
-      const height = 76;
       const pulses = Array.from({ length: 5 }, (_, i) => ({
         xRatio: (i + 1) / 6,
         offset: (i * 0.23 + idx * 0.17) % 1,
         speed: 0.008 + (i % 3) * 0.003
       }));
+      return { canvas, ctx, width: 0, height: 76, pulses, visible: false, drawnOnce: false };
+    }).filter((s) => s.ctx);
 
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        width = canvas.parentElement ? canvas.parentElement.clientWidth : window.innerWidth;
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
+    function resizeAll() {
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobileViewport() ? 1.0 : 1.5);
+      states.forEach((s) => {
+        s.width = s.canvas.parentElement ? s.canvas.parentElement.clientWidth : window.innerWidth;
+        s.canvas.width = Math.floor(s.width * dpr);
+        s.canvas.height = Math.floor(s.height * dpr);
+        s.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        s.drawnOnce = false;
+      });
+    }
 
-      function renderBridge() {
-        ctx.clearRect(0, 0, width, height);
+    function drawOne(s) {
+      const { ctx, width, height, pulses } = s;
+      ctx.clearRect(0, 0, width, height);
+
+      ctx.beginPath();
+      ctx.moveTo(width * 0.08, height / 2);
+      ctx.lineTo(width * 0.92, height / 2);
+      ctx.strokeStyle = "rgba(17, 48, 96, 0.08)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      pulses.forEach((p, i) => {
+        const x = p.xRatio * width;
+        if (!prefersReducedMotion) {
+          p.offset = (p.offset + p.speed) % 1;
+        }
 
         ctx.beginPath();
-        ctx.moveTo(width * 0.08, height / 2);
-        ctx.lineTo(width * 0.92, height / 2);
-        ctx.strokeStyle = "rgba(17, 48, 96, 0.08)";
+        ctx.moveTo(x, 6);
+        ctx.lineTo(x, height - 6);
+        ctx.strokeStyle = "rgba(17, 48, 96, 0.12)";
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        pulses.forEach((p, i) => {
-          const x = p.xRatio * width;
-          if (!prefersReducedMotion) {
-            p.offset = (p.offset + p.speed) % 1;
-          }
+        ctx.beginPath();
+        ctx.arc(x, 8, 2.2, 0, Math.PI * 2);
+        ctx.arc(x, height - 8, 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(17, 48, 96, 0.24)";
+        ctx.fill();
 
-          ctx.beginPath();
-          ctx.moveTo(x, 6);
-          ctx.lineTo(x, height - 6);
-          ctx.strokeStyle = "rgba(17, 48, 96, 0.12)";
-          ctx.lineWidth = 1;
-          ctx.stroke();
+        const py = 8 + p.offset * (height - 16);
+        ctx.beginPath();
+        ctx.arc(x, py, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 === 0 ? "rgba(182, 152, 86, 0.78)" : "rgba(17, 48, 96, 0.55)";
+        ctx.fill();
+      });
+      s.drawnOnce = true;
+    }
 
-          ctx.beginPath();
-          ctx.arc(x, 8, 2.2, 0, Math.PI * 2);
-          ctx.arc(x, height - 8, 2.2, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(17, 48, 96, 0.24)";
-          ctx.fill();
+    let rafId = null;
+    let lastDraw = 0;
 
-          const py = 8 + p.offset * (height - 16);
-          ctx.beginPath();
-          ctx.arc(x, py, 3.2, 0, Math.PI * 2);
-          ctx.fillStyle = i % 2 === 0 ? "rgba(182, 152, 86, 0.78)" : "rgba(17, 48, 96, 0.55)";
-          ctx.fill();
+    function tick(now) {
+      rafId = null;
+      if (document.hidden) return;
+
+      const anyVisible = states.some((s) => s.visible);
+      if (!anyVisible) return;
+
+      const interval = isMobileViewport() ? 33 : 16;
+      if (!lastDraw || now - lastDraw >= interval) {
+        lastDraw = now;
+        states.forEach((s) => {
+          if (s.visible) drawOne(s);
         });
-
-        if (!prefersReducedMotion && !document.hidden) {
-          requestAnimationFrame(renderBridge);
-        }
       }
+      if (!prefersReducedMotion) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
 
-      resize();
-      renderBridge();
-      window.addEventListener("resize", resize);
+    function ensureTick() {
+      if (!rafId && !prefersReducedMotion && !document.hidden && states.some((s) => s.visible)) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    resizeAll();
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const st = states.find((s) => s.canvas === entry.target);
+          if (!st) return;
+          st.visible = entry.isIntersecting;
+          if (st.visible && !st.drawnOnce) drawOne(st);
+        });
+        ensureTick();
+      }, { rootMargin: "80px 0px" });
+      states.forEach((s) => obs.observe(s.canvas));
+    } else {
+      states.forEach((s) => {
+        s.visible = true;
+        drawOne(s);
+      });
+      ensureTick();
+    }
+
+    window.addEventListener("resize", () => {
+      resizeAll();
+      states.forEach((s) => {
+        if (s.visible || prefersReducedMotion) drawOne(s);
+      });
     });
+    document.addEventListener("visibilitychange", ensureTick);
   }
 
   document.addEventListener("DOMContentLoaded", () => {

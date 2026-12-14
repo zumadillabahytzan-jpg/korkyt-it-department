@@ -1276,6 +1276,13 @@ figure {
   background: var(--navy);
   border: 1px solid rgba(17, 48, 96, 0.16);
   box-shadow: var(--shadow-elevated);
+  contain: layout style paint;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.head-portrait-frame.has-dual-photo {
+  cursor: pointer;
+  user-select: none;
 }
 
 .head-portrait-frame::before {
@@ -1295,14 +1302,14 @@ figure {
   height: 100%;
   object-fit: cover;
   object-position: center 15%;
-  transition: clip-path 0.65s var(--ease-out-expo),
-              transform 0.75s var(--ease-out-expo),
-              filter 0.55s ease;
+  transition: clip-path 0.55s var(--ease-out-expo),
+              transform 0.65s var(--ease-out-expo),
+              opacity 0.45s ease;
 }
 
 .head-portrait-frame .portrait-back {
   clip-path: inset(100% 0 0 0);
-  transform: scale(1.06);
+  transform: scale(1.04);
   z-index: 2;
 }
 
@@ -1313,8 +1320,8 @@ figure {
   }
 
   .head-portrait-frame:hover .portrait-front {
-    transform: scale(0.97);
-    filter: brightness(0.92);
+    transform: scale(0.98);
+    opacity: 0.88;
   }
 
   .head-portrait-frame:hover .scan-beam {
@@ -1329,8 +1336,8 @@ figure {
 }
 
 .head-portrait-frame.is-flipped .portrait-front {
-  transform: scale(0.97);
-  filter: brightness(0.92);
+  transform: scale(0.98);
+  opacity: 0.88;
 }
 
 .head-portrait-frame.is-flipped .scan-beam {
@@ -1380,9 +1387,8 @@ figure {
   padding: 0.42rem 0.75rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.32);
-  background: rgba(9, 26, 51, 0.66);
+  background: rgba(9, 26, 51, 0.82);
   color: var(--white);
-  backdrop-filter: blur(8px);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 600;
@@ -1497,9 +1503,10 @@ figure {
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
   overflow: hidden;
-  transition: transform 0.45s var(--ease-out-expo),
-              box-shadow 0.45s var(--ease-out-expo),
-              border-color 0.35s ease;
+  contain: layout style paint;
+  transition: transform 0.4s var(--ease-out-expo),
+              box-shadow 0.4s var(--ease-out-expo),
+              border-color 0.3s ease;
 }
 
 .team-card::after {
@@ -1510,16 +1517,18 @@ figure {
   border: 1.5px solid var(--gold);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s ease;
 }
 
-.team-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-elevated);
-}
+@media (hover: hover) {
+  .team-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-elevated);
+  }
 
-.team-card:hover::after {
-  opacity: 1;
+  .team-card:hover::after {
+    opacity: 1;
+  }
 }
 
 .team-photo-stage {
@@ -1527,6 +1536,13 @@ figure {
   aspect-ratio: 3 / 4;
   overflow: hidden;
   background: var(--light-blue);
+  contain: layout style paint;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.team-card.has-dual-photo .team-photo-stage {
+  cursor: pointer;
+  user-select: none;
 }
 
 .team-photo {
@@ -1536,14 +1552,14 @@ figure {
   height: 100%;
   object-fit: cover;
   object-position: center 14%;
-  transition: clip-path 0.65s var(--ease-out-expo),
-              transform 0.75s var(--ease-out-expo),
-              filter 0.55s ease;
+  transition: clip-path 0.55s var(--ease-out-expo),
+              transform 0.65s var(--ease-out-expo),
+              opacity 0.45s ease;
 }
 
 .team-photo-back {
   clip-path: inset(100% 0 0 0);
-  transform: scale(1.06);
+  transform: scale(1.04);
   z-index: 2;
 }
 
@@ -1560,7 +1576,7 @@ figure {
   background: linear-gradient(to top, rgba(219, 195, 143, 0.24), transparent 28%);
   transform: translateY(100%);
   opacity: 0.9;
-  transition: transform 0.65s var(--ease-out-expo), opacity 0.55s ease;
+  transition: transform 0.55s var(--ease-out-expo), opacity 0.45s ease;
 }
 
 /* Desktop Hover LiDAR Curtain Wipe + Counter-Scale Parallax */
@@ -1571,8 +1587,8 @@ figure {
   }
 
   .team-card:hover .team-photo-front {
-    transform: scale(0.97);
-    filter: brightness(0.92);
+    transform: scale(0.98);
+    opacity: 0.88;
   }
 
   .team-card:hover .scan-beam {
@@ -1588,8 +1604,8 @@ figure {
 }
 
 .team-card.is-flipped .team-photo-front {
-  transform: scale(0.97);
-  filter: brightness(0.92);
+  transform: scale(0.98);
+  opacity: 0.88;
 }
 
 .team-card.is-flipped .scan-beam {
@@ -1620,9 +1636,8 @@ figure {
   padding: 0.38rem 0.68rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.38);
-  background: rgba(9, 26, 51, 0.62);
+  background: rgba(9, 26, 51, 0.82);
   color: var(--white);
-  backdrop-filter: blur(8px);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
@@ -1641,8 +1656,7 @@ figure {
   z-index: 3;
   padding: 0.34rem 0.72rem;
   border-radius: 8px;
-  background: rgba(9, 26, 51, 0.78);
-  backdrop-filter: blur(8px);
+  background: rgba(9, 26, 51, 0.84);
   border: 1px solid rgba(219, 195, 143, 0.45);
   color: var(--white);
   font-family: var(--font-mono);
@@ -1714,13 +1728,15 @@ figure {
   cursor: default;
 }
 
-.team-card:hover .social-icon-link {
-  opacity: 1;
-  transform: translateY(0);
-}
+@media (hover: hover) {
+  .team-card:hover .social-icon-link {
+    opacity: 1;
+    transform: translateY(0);
+  }
 
-.team-card:hover .social-icon-link.is-pending {
-  opacity: 0.78;
+  .team-card:hover .social-icon-link.is-pending {
+    opacity: 0.78;
+  }
 }
 
 a.social-icon-link:hover {
@@ -2392,6 +2408,27 @@ a.social-icon-link:hover {
   .preloader-logo,
   .preloader-bar-fill {
     animation: none !important;
+  }
+}
+
+/* Mobile GPU & Compositing Optimizations */
+@media (max-width: 767px) {
+  .site-header.is-scrolled {
+    background: rgba(247, 250, 255, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .lang-switcher,
+  .mobile-toggle,
+  .hero-badge,
+  .btn-gold-outline,
+  .fact-tile,
+  .hierarchy-card,
+  .head-mandate-box,
+  .contact-panel {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
 

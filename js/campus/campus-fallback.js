@@ -59,13 +59,22 @@
           : "Офлайн 3D-изометрия режимі (интернет қосылғанда толық Three.js WebGL іске қосылады)";
     }
 
+    let lastW = 0;
+    let lastH = 0;
+    let lastDpr = 0;
+
     function drawCampus() {
       const w = webglBox.clientWidth || 720;
       const h = webglBox.clientHeight || 520;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
+      const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.25 : 1.75);
       const ctx = canvas.getContext("2d");
+      if (w !== lastW || h !== lastH || dpr !== lastDpr) {
+        lastW = w;
+        lastH = h;
+        lastDpr = dpr;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       // Rich Midnight Navy Backdrop
@@ -389,9 +398,23 @@
     });
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let isCampusVisible = false;
+    if ("IntersectionObserver" in window) {
+      const visObs = new IntersectionObserver(
+        (entries) => {
+          isCampusVisible = Boolean(entries[0]?.isIntersecting);
+          window.__CAMPUS_IS_VISIBLE__ = isCampusVisible;
+        },
+        { threshold: 0.05 }
+      );
+      visObs.observe(section);
+    } else {
+      isCampusVisible = true;
+    }
+
     if (!reduced) {
       setInterval(() => {
-        if (document.hidden) return;
+        if (document.hidden || !isCampusVisible) return;
         pulseT = (pulseT + 0.022) % 1;
         drawCampus();
       }, 65);

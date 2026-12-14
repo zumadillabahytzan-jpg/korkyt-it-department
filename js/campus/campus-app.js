@@ -552,6 +552,7 @@
       this.visObserver = new IntersectionObserver(
         (entries) => {
           this.isCampusVisible = entries[0]?.isIntersecting || false;
+          window.__CAMPUS_IS_VISIBLE__ = this.isCampusVisible;
           if (this.isCampusVisible) this.needsRender = true;
         },
         { threshold: 0.05 }

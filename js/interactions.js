@@ -38,24 +38,37 @@
     const desktopLinks = document.querySelectorAll(".primary-nav .nav-link");
     const mobileLinks = document.querySelectorAll(".mobile-nav-link");
 
+    let sectionOffsets = [];
+    let maxScrollY = 0;
+    let scrollTicking = false;
+
+    function measureSections() {
+      sectionOffsets = sections.map((sec) => ({
+        id: sec.id,
+        top: sec.offsetTop
+      }));
+      maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    }
+
     function updateScrollState() {
+      scrollTicking = false;
       const scrollY = window.scrollY;
       if (header) {
         header.classList.toggle("is-scrolled", scrollY > 24);
       }
 
       const probeY = scrollY + Math.min(window.innerHeight * 0.34, 240);
-      let current = sections[0] ? sections[0].id : "home";
+      let current = sectionOffsets[0] ? sectionOffsets[0].id : "home";
 
-      for (const sec of sections) {
-        if (probeY >= sec.offsetTop) {
-          current = sec.id;
+      for (let i = 0; i < sectionOffsets.length; i++) {
+        if (probeY >= sectionOffsets[i].top) {
+          current = sectionOffsets[i].id;
         }
       }
 
       // Activate Contact if scrolled to very bottom
-      if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 24 && sections.length) {
-        current = sections[sections.length - 1].id;
+      if (maxScrollY > 0 && scrollY >= maxScrollY - 24 && sectionOffsets.length) {
+        current = sectionOffsets[sectionOffsets.length - 1].id;
       }
 
       if (current !== activeSectionId) {
@@ -70,6 +83,13 @@
       }
     }
 
+    function onScroll() {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateScrollState);
+      }
+    }
+
     desktopLinks.forEach((link) => {
       link.addEventListener("mouseenter", () => moveNavIndicator(link));
     });
@@ -79,12 +99,24 @@
       navList.addEventListener("mouseleave", syncActiveNavIndicator);
     }
 
-    window.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", () => {
+      measureSections();
       updateScrollState();
       syncActiveNavIndicator();
     });
+    window.addEventListener("load", () => {
+      measureSections();
+      updateScrollState();
+    });
+    window.addEventListener("korkyt:langchange", () => {
+      requestAnimationFrame(() => {
+        measureSections();
+        updateScrollState();
+      });
+    });
 
+    measureSections();
     updateScrollState();
     requestAnimationFrame(syncActiveNavIndicator);
   }
@@ -170,21 +202,46 @@
     });
   }
 
-  // Dual-Photo Switching (Tap / Button for Mobile & Keyboard Accessibility)
+  // Dual-Photo Switching (Tap on photo/button for Mobile & Hover sync for Desktop)
   function initPhotoSwitches() {
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest(".js-photo-toggle");
+    const hoverMedia = window.matchMedia("(hover: hover)");
+
+    function syncPhotoState(card) {
+      const btn = card.querySelector(".js-photo-toggle");
       if (!btn) return;
-
-      const card = btn.closest("[data-photo-container]");
-      if (!card) return;
-
-      const flipped = card.classList.toggle("is-flipped");
+      const flipped = card.classList.contains("is-flipped");
+      const hovered = card.dataset.hovered === "1";
       btn.setAttribute("aria-pressed", String(flipped));
       const countEl = btn.querySelector(".js-photo-state");
       if (countEl) {
-        countEl.textContent = flipped ? "2 / 2" : "1 / 2";
+        countEl.textContent = flipped || hovered ? "2 / 2" : "1 / 2";
       }
+    }
+
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest(".js-photo-toggle, .team-photo-stage, .head-portrait-frame");
+      if (!trigger) return;
+
+      const card = trigger.closest("[data-photo-container]");
+      if (!card || !card.querySelector(".js-photo-toggle")) return;
+
+      card.classList.toggle("is-flipped");
+      syncPhotoState(card);
+    });
+
+    document.addEventListener("pointerover", (e) => {
+      if (e.pointerType === "touch" || !hoverMedia.matches) return;
+      const card = e.target.closest("[data-photo-container]");
+      if (!card || (e.relatedTarget && card.contains(e.relatedTarget))) return;
+      card.dataset.hovered = "1";
+      syncPhotoState(card);
+    });
+
+    document.addEventListener("pointerout", (e) => {
+      const card = e.target.closest("[data-photo-container]");
+      if (!card || (e.relatedTarget && card.contains(e.relatedTarget))) return;
+      delete card.dataset.hovered;
+      syncPhotoState(card);
     });
   }
 
